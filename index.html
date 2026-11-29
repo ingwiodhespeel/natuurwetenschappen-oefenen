@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natuurwetenschappen oefenen</title>
+<style>
+:root{
+  --bg:#f5f3ee;--surface:#fff;--ink:#1c2230;--muted:#636b7a;--line:#e2dfd6;
+  --accent:#2f5bd3;--accent-ink:#fff;--accent-bg:#e8eefc;
+  --good:#1d8657;--good-bg:#e3f4ec;--bad:#cc4137;--bad-bg:#fbe9e7;--warn:#a86a00;--warn-bg:#fdf1d8;
+  --shadow:0 1px 2px rgba(20,25,40,.06),0 8px 24px rgba(20,25,40,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13151a;--surface:#1d2028;--ink:#eceef3;--muted:#9aa1ae;--line:#2f333d;
+  --accent:#7d9bff;--accent-ink:#0e1430;--accent-bg:#232c48;
+  --good:#4cc38a;--good-bg:#17322a;--bad:#ff7d72;--bad-bg:#3a1f1d;--warn:#f0b54a;--warn-bg:#3a2e15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#13151a;--surface:#1d2028;--ink:#eceef3;--muted:#9aa1ae;--line:#2f333d;
+  --accent:#7d9bff;--accent-ink:#0e1430;--accent-bg:#232c48;
+  --good:#4cc38a;--good-bg:#17322a;--bad:#ff7d72;--bad-bg:#3a1f1d;--warn:#f0b54a;--warn-bg:#3a2e15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1{font-size:1.45rem;margin:0;line-height:1.2}
+h2{font-size:1.1rem;margin:22px 0 10px}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.92rem}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.back{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;flex:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.95rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile .ico{font-size:1.6rem}
+.tile b{font-size:1.08rem}
+.tile .meta{color:var(--muted);font-size:.88rem}
+.tile .prog{margin-top:6px;font-size:.82rem;font-weight:600;color:var(--accent);background:var(--accent-bg);padding:2px 9px;border-radius:999px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.item small{display:block;color:var(--muted)}
+.badge{flex:none;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.badge.ok{background:var(--good-bg);color:var(--good)}
+.badge.mid{background:var(--warn-bg);color:var(--warn)}
+.task{background:var(--accent-bg);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
+.msg{min-height:1.5em;font-weight:600;margin:8px 0}
+.msg.bad{color:var(--bad)} .msg.good{color:var(--good)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:14px}
+.card-chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow);font-size:.95rem;text-align:left;touch-action:manipulation}
+.card-chip.sel{outline:3px solid var(--accent);border-color:var(--accent)}
+.card-chip.wasbad{border-left:4px solid var(--bad)}
+.card-chip.placed{box-shadow:none;background:var(--good-bg);border-color:transparent;cursor:default}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.col{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px;min-height:120px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.col h3{margin:0 0 4px;font-size:.98rem}
+.col.armed{border-color:var(--accent);background:var(--accent-bg)}
+.flash-bad{animation:shake .35s;border-color:var(--bad)!important;background:var(--bad-bg)!important}
+.flash-good{animation:pop .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 18px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row.center{justify-content:center}
+/* flashcards */
+.flash{position:relative;width:100%;min-height:230px;border:none;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:28px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flash .kind{position:absolute;top:12px;left:16px;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.flash .front{font-size:1.6rem;font-weight:700}
+.flash .backside{font-size:1.15rem;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%}
+.flash .hint{position:absolute;bottom:10px;font-size:.8rem;color:var(--muted)}
+.counter{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:8px 2px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toggle{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.88rem}
+.toggle.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+/* volgorde */
+.seq{display:flex;flex-direction:column;gap:8px;counter-reset:n;margin-bottom:14px;min-height:60px;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--surface)}
+.seq .card-chip{display:flex;gap:10px;align-items:center;width:100%}
+.seq .card-chip::before{counter-increment:n;content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.seq .card-chip.right{background:var(--good-bg);border-color:var(--good)}
+.seq .card-chip.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.yr{margin-left:auto;font-weight:700;color:var(--muted);font-size:.85rem}
+.empty{color:var(--muted);font-size:.9rem;padding:6px}
+/* verbinden */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .side{display:flex;flex-direction:column;gap:8px}
+.match .card-chip{width:100%;min-height:52px}
+.match .card-chip.done{background:var(--good-bg);border-color:transparent;box-shadow:none;color:var(--good);cursor:default}
+/* meerkeuze */
+.q{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.q .vraag{font-size:1.15rem;font-weight:650;margin-bottom:14px}
+.ans{display:flex;flex-direction:column;gap:8px}
+.ans button{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px}
+.ans button.right{border-color:var(--good);background:var(--good-bg)}
+.ans button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.ans button.picked{border-color:var(--accent);background:var(--accent-bg)}
+.uitleg{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);font-size:.95rem}
+.bar-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 14px}
+.bar-prog i{display:block;height:100%;background:var(--accent);border-radius:6px}
+/* gatentekst */
+.gtext{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:18px;line-height:2.3;font-size:1.05rem}
+.gap{display:inline-block;min-width:96px;border:none;border-bottom:2px solid var(--muted);background:var(--accent-bg);border-radius:6px 6px 0 0;padding:0 8px;line-height:1.7;margin:0 2px;color:var(--ink)}
+.gap.sel{outline:3px solid var(--accent)}
+.gap.right{background:var(--good-bg);border-color:var(--good)}
+.gap.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bank .card-chip.used{opacity:.3;cursor:default}
+/* resultaat */
+.result{text-align:center;padding:10px 0}
+.score{font-size:3.4rem;font-weight:800;margin:6px 0}
+.score.ok{color:var(--good)} .score.mid{color:var(--warn)} .score.low{color:var(--bad)}
+.review{text-align:left;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.review div{background:var(--surface);border-left:4px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.review b{color:var(--good)}
+footer{margin-top:34px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer button{background:none;border:none;color:var(--muted);text-decoration:underline;padding:0}
+footer .links{display:flex;gap:16px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:14px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.seg button b{font-size:1rem}
+.seg button small{font-size:.68rem;color:var(--muted);text-align:center}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.seg button.on small{color:var(--accent-ink);opacity:.85}
+.hchap{margin:16px 0 2px;font-size:.95rem;color:var(--accent)}
+.tlist .hchap:first-child{margin-top:0}
+/* overzicht */
+.box{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.box h2{margin:0 0 10px}
+.ktiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ktile{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+.ktile .k{font-size:.8rem;color:var(--muted)}
+.ktile .v{font-size:1.15rem;font-weight:700;white-space:nowrap}
+.ktile .s{font-size:.75rem;color:var(--muted)}
+.read{font-size:.9rem;min-height:1.4em;margin:14px 0 6px}
+.plot{position:relative;padding-top:16px}
+.ytop{position:absolute;right:0;top:0;font-size:.7rem;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--line);border-top:1px dashed var(--line)}
+.bars .b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;padding:0}
+.bars .b i{display:block;width:100%;max-width:20px;background:var(--accent);opacity:.7;border-radius:4px 4px 0 0}
+.bars .b.zero i{background:var(--line);opacity:1}
+.bars .b.sel i{opacity:1}
+.days{display:flex;gap:3px;margin-top:4px}
+.days span{flex:1;text-align:center;font-size:.7rem;color:var(--muted)}
+.days .today{color:var(--ink);font-weight:700}
+.note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.note.center{text-align:center}
+.tlist,.rlist,.hard{list-style:none;margin:0;padding:0}
+.tlist li,.rlist li,.hard li{padding:10px 0;border-top:1px solid var(--line)}
+.tlist li:first-child,.rlist li:first-child,.hard li:first-child{border-top:0}
+.t1,.r1{display:flex;justify-content:space-between;gap:10px}
+.r1 span{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.r2{font-size:.9rem;color:var(--muted)}
+.r3{margin-top:3px}
+.t2{font-size:.88rem;color:var(--muted);margin-top:4px}
+.track{height:7px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--good);border-radius:7px}
+.hard li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hl{display:block;font-size:.93rem}
+.hj{display:block;font-size:.88rem;color:var(--good);font-weight:600}
+.x{flex:none;text-align:right;font-weight:700;color:var(--bad);font-size:.9rem}
+.x small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
+@media (max-width:480px){
+  h1{font-size:1.25rem}
+  .match{gap:6px}.match .card-chip{font-size:.86rem;padding:8px}
+  .flash .front{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =====================================================================
+   INHOUD – per hoofdstuk één object. Nieuwe hoofdstukken: voeg een
+   object toe aan HOOFDSTUKKEN met dezelfde velden.
+   les: "l1" / "l2" / "l3" = één les, "mix" = over het hele hoofdstuk
+   ===================================================================== */
+const HOOFDSTUKKEN = [
+{
+id:"t1",
+titel:"T1 – Mengsels en zuivere stoffen",
+lessen:[
+  {id:"l1", kort:"H1 · Materie en stoffen"},
+  {id:"l2", kort:"H2 · Mengsels"},
+  {id:"l3", kort:"H3 · Scheidingstechnieken"}
+],
+kaarten:[
+ ["l1","begrip","zuivere stof","bestaat uit precies één soort stof (enkel deeltjes van dezelfde soort)"],
+ ["l1","begrip","mengsel","meerdere zuivere stoffen samen (meerdere soorten deeltjes)"],
+ ["l1","begrip","bestanddeel","een stof in een mengsel (bv. water, kalk en mineralen in leidingwater)"],
+ ["l1","begrip","stofeigenschap","een eigenschap die specifiek is voor de zuivere stof"],
+ ["l1","begrip","kookpunt","de temperatuur waarbij een zuivere stof kookt"],
+ ["l1","begrip","smeltpunt","de temperatuur waarbij een zuivere stof smelt"],
+ ["l1","begrip","stolpunt","de temperatuur waarbij een zuivere stof stolt"],
+ ["l1","begrip","massadichtheid (ρ)","de constante verhouding van de massa en het volume van een stof"],
+ ["l1","begrip","H-zin","zin op een etiket over de gevaren van een stof (bv. H319: ernstige oogirritatie)"],
+ ["l1","begrip","P-zin","zin op een etiket met veiligheidsaanbevelingen (bv. P261: inademing vermijden)"],
+ ["l1","begrip","gevarensymbool","een afbeelding die de gevaren van een stof weergeeft"],
+ ["l1","begrip","zuiver (natuurwetenschappen)","één soort stof of deeltjes (in het dagelijkse leven: proper, helder)"],
+ ["l1","begrip","kookpunt van water","100 °C"],
+ ["l1","begrip","kookpunt van ethanol","78 °C"],
+ ["l1","begrip","massadichtheid van water","1 g/cm³"],
+ ["l2","begrip","heterogeen mengsel","mengsel waarvan je de bestanddelen kunt onderscheiden"],
+ ["l2","begrip","homogeen mengsel","mengsel waarvan je de bestanddelen niet meer kunt onderscheiden"],
+ ["l2","begrip","grof mengsel","heterogeen: vast + vast (bv. inhoud van je pennenzak)"],
+ ["l2","begrip","suspensie","heterogeen: vast + vloeistof; door schudden zweven vaste deeltjes tijdelijk (bv. vers fruitsap)"],
+ ["l2","begrip","emulsie","heterogeen: vloeistof + vloeistof; door schudden zweven vloeistofdeeltjes tijdelijk (bv. mayonaise)"],
+ ["l2","begrip","rook (aerosol)","heterogeen: fijne vaste deeltjes verdeeld in een gas (bv. schoorsteenrook)"],
+ ["l2","begrip","nevel (aerosol)","heterogeen: fijne vloeistofdeeltjes verdeeld in een gas (bv. mist)"],
+ ["l2","begrip","schuim","heterogeen: gas verdeeld in een vloeistof (bv. badschuim)"],
+ ["l2","begrip","oplossing","homogeen: vloeistof, vaste stof of gas in een vloeistof (bv. suikerwater)"],
+ ["l2","begrip","legering","homogeen: vast + vast (bv. brons, inox, wit goud)"],
+ ["l2","begrip","gasmengsel","homogeen: gas + gas (bv. lucht, lpg)"],
+ ["l3","begrip","scheidingstechniek","techniek om bestanddelen uit een mengsel af te zonderen, op basis van een verschil in stofeigenschappen"],
+ ["l3","begrip","zeven","scheiden op basis van deeltjesgrootte (grof mengsel; bv. pasta in een vergiet)"],
+ ["l3","begrip","decanteren","scheiden op basis van massadichtheid door over te gieten (suspensie, emulsie)"],
+ ["l3","begrip","filtreren","scheiden van een suspensie op basis van deeltjesgrootte (bv. koffiezetten)"],
+ ["l3","begrip","centrifugeren","een bestanddeel versneld laten bezinken op basis van massadichtheid (bv. melk afromen)"],
+ ["l3","begrip","uitdampen","een opgeloste vaste stof afzonderen door een verschil in verdampingssnelheid (bv. melkpoeder)"],
+ ["l3","begrip","destilleren","een vloeistof afzonderen op basis van een verschil in kookpunt (bv. alcohol uit wijn)"],
+ ["l3","begrip","extraheren","bestanddelen scheiden op basis van oplosbaarheid (bv. thee zetten)"],
+ ["l3","begrip","adsorberen","een toegevoegde stof houdt een bestanddeel vast: adsorptievermogen (bv. actieve koolstof)"],
+ ["l3","begrip","extractiemiddel","stof waarin één bestanddeel van het mengsel oplost (bv. water bij thee)"],
+ ["l3","begrip","adsorptiemiddel","stof die een bestanddeel vasthoudt (bv. actieve koolstof, silicagel)"]
+],
+sorteer:[
+ {id:"t1-s-l1-zuiver",les:"l1",titel:"Zuivere stof of mengsel?",opdracht:"Is het een zuivere stof of een mengsel?",
+  kolommen:["Zuivere stof","Mengsel"],
+  items:[["Koper",0],["Zuurstofgas",0],["Ethanol",0],["Suiker",0],["24-karaats goud",0],["Gedestilleerd water",0],["Lucht",1],["Cola",1],["Leidingwater",1],["Staal",1],["Limonade",1],["Pannenkoekenbeslag",1]]},
+ {id:"t1-s-l1-eigenschap",les:"l1",titel:"Stofeigenschap of niet?",opdracht:"Is het een stofeigenschap?",
+  kolommen:["Stofeigenschap","Geen stofeigenschap"],
+  items:[["Kookpunt",0],["Massadichtheid",0],["Oplosbaarheid",0],["Smeltpunt",0],["Kleur",0],["Elektrische geleidbaarheid",0],["Massa",1],["Volume",1],["Vorm (bv. kubusvormig)",1],["Temperatuur",1]]},
+ {id:"t1-s-l1-zinken",les:"l1",titel:"Zinken of drijven?",opdracht:"Wat gebeurt er met de stof? (massadichtheid water: 1 g/cm³)",
+  kolommen:["Zinkt","Drijft"],
+  items:[["IJzer (7,9 g/cm³) in water",0],["IJs (0,917 g/cm³) in ethanol (0,791 g/cm³)",0],["Een kleine ijzeren spijker in water",0],["Hout (0,72 g/cm³) in water",1],["IJs (0,917 g/cm³) in water",1],["Een groot stuk hout in water",1]]},
+ {id:"t1-s-l1-hp",les:"l1",titel:"H-zin of P-zin?",opdracht:"Gaat de zin over een gevaar (H) of een veiligheidsaanbeveling (P)?",
+  kolommen:["H-zin (gevaar)","P-zin (voorzorg)"],
+  items:[["Dodelijk bij inslikken",0],["Vat spontaan vlam bij blootstelling aan lucht",0],["Kan schadelijk zijn via de borstvoeding",0],["Veroorzaakt ernstige oogirritatie",0],["Alleen buiten of in een goed geventileerde ruimte gebruiken",1],["Buiten bereik van kinderen houden",1],["Op een droge plaats bewaren",1],["Verwijderd houden van warmte en open vuur",1]]},
+ {id:"t1-s-l2-hehe",les:"l2",titel:"Heterogeen of homogeen?",opdracht:"Kun je de bestanddelen zien (heterogeen) of niet (homogeen)?",
+  kolommen:["Heterogeen","Homogeen"],
+  items:[["Zadenmix",0],["Olie in water",0],["Groentesoep",0],["Modder",0],["Spaghettikruiden",0],["Vinaigrette",0],["Thee",1],["Leidingwater",1],["Brons",1],["Lucht",1],["Aardgas",1]]},
+ {id:"t1-s-l2-hetero",les:"l2",titel:"Welk heterogeen mengsel?",opdracht:"Geef de specifieke naam.",
+  kolommen:["Suspensie","Emulsie","Rook","Nevel"],
+  items:[["Vers fruitsap",0],["Maïzena in water",0],["Modder",0],["Mayonaise",1],["Verse melk",1],["Schoorsteenrook",2],["Walm van een gedoofde kaars",2],["Mist",3],["Nevel van luchtverfrisser",3]]},
+ {id:"t1-s-l2-homo",les:"l2",titel:"Welk homogeen mengsel?",opdracht:"Geef de specifieke naam.",
+  kolommen:["Oplossing","Legering","Gasmengsel"],
+  items:[["Suikerwater",0],["Azijn",0],["Pekel",0],["Spuitwater (gesloten fles)",0],["Brons",1],["Inox",1],["Gouden ring van 18 karaat",1],["Lucht",2],["Lpg",2],["Aardgas",2]]},
+ {id:"t1-s-l3-eigen",les:"l3",titel:"Op welke stofeigenschap?",opdracht:"Op welk verschil in stofeigenschap steunt de techniek?",
+  kolommen:["Deeltjesgrootte","Massadichtheid","Kookpunt","Oplosbaarheid"],
+  items:[["Zeven",0],["Filtreren",0],["Decanteren",1],["Centrifugeren",1],["Destilleren",2],["Extraheren",3],["Benzine uit aardolie",2],["Melk afromen",1],["Koffiezetten",0],["Thee zetten",3]]},
+ {id:"t1-s-l3-mengsel",les:"l3",titel:"Heterogeen of homogeen scheiden?",opdracht:"Hoort de techniek bij het scheiden van heterogene of homogene mengsels? (zoals in de cursus ingedeeld)",
+  kolommen:["Heterogene mengsels","Homogene mengsels"],
+  items:[["Zeven",0],["Decanteren",0],["Filtreren",0],["Centrifugeren",0],["Uitdampen",1],["Destilleren",1]]},
+ {id:"t1-s-l3-vb",les:"l3",titel:"Welke techniek?",opdracht:"Welke scheidingstechniek gebruik je?",
+  kolommen:["Decanteren","Centrifugeren","Destilleren","Adsorberen"],
+  items:[["Bezinksel uit wijn",0],["Gekookte groenten afgieten",0],["Plasma uit bloed halen",1],["Melk afromen",1],["Whisky stoken",2],["Gedestilleerd water maken",2],["Gasmasker",3],["Ontvlekker voor tapijt",3],["Silicagel in een schoendoos",3]]}
+],
+volgorde:[
+ {id:"t1-v-paraffine",les:"l1",titel:"Paraffine verwarmen",opdracht:"Paraffine: smeltpunt 37 °C, kookpunt 370 °C. Zet van koud naar heet.",
+  items:["Vast (bv. bij 20 °C)","Paraffine smelt (37 °C)","Vloeibaar (bv. bij 120 °C)","Paraffine kookt (370 °C)","Gasvormig"]},
+ {id:"t1-v-pot",les:"l3",titel:"Zand, stenen, zout en ijzer scheiden",opdracht:"Zet de stappen in de juiste volgorde.",
+  items:["Stenen eruit halen met een zeef","IJzerpoeder eruit halen met een magneet","Water toevoegen: het zout lost op","Filtreren: het zand blijft achter","Uitdampen: het zout blijft over"]},
+ {id:"t1-v-zandsuiker",les:"l3",titel:"Zand + suiker + spijkers",opdracht:"Zet de stappen in de juiste volgorde.",
+  items:["Zeven: de spijkers apart","Extraheren met water: de suiker lost op","Filtreren: het zand blijft achter","Uitdampen: de suiker blijft over"]},
+ {id:"t1-v-destil",les:"l3",titel:"Alcohol uit wijn destilleren",opdracht:"Zet de stappen in de juiste volgorde.",
+  items:["Wijn in de destilleerkolf brengen","Langzaam verwarmen","Ethanol kookt eerst (78 °C)","De damp koelt af in de liebigkoeler","De alcohol wordt opgevangen in de erlenmeyer"]}
+],
+verbind:[
+ {id:"t1-c-l1-begr",les:"l1",titel:"Begrippen van hoofdstuk 1",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["zuivere stof","precies één soort stof"],["mengsel","meerdere zuivere stoffen samen"],["bestanddeel","een stof in een mengsel"],["stofeigenschap","specifiek voor de zuivere stof"],["massadichtheid","verhouding massa en volume"],["kookpunt","temperatuur waarbij een stof kookt"]]},
+ {id:"t1-c-l1-etiket",les:"l1",titel:"Het etiket",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["H-zin","de gevaren van de stof"],["P-zin","veiligheidsaanbevelingen"],["gevarensymbool","afbeelding van het gevaar"],["H319","veroorzaakt ernstige oogirritatie"],["H222","zeer licht ontvlambare aerosol"]]},
+ {id:"t1-c-l2-hetero",les:"l2",titel:"Heterogene mengsels",opdracht:"Verbind elk mengsel met de aggregatietoestanden.",
+  paren:[["grof mengsel","vast + vast"],["suspensie","vast + vloeistof"],["emulsie","vloeistof + vloeistof"],["rook","vast + gas"],["nevel","vloeistof + gas"],["schuim","gas + vloeistof"]]},
+ {id:"t1-c-l2-homo",les:"l2",titel:"Homogene mengsels",opdracht:"Verbind elk mengsel met een voorbeeld.",
+  paren:[["oplossing","suikerwater"],["legering","brons"],["gasmengsel","lucht"],["oplossing (gas + vloeistof)","spuitwater in een gesloten fles"],["legering (goud)","wit goud"]]},
+ {id:"t1-c-l3-tech",les:"l3",titel:"Techniek en stofeigenschap",opdracht:"Verbind elke techniek met de stofeigenschap waarop ze steunt.",
+  paren:[["zeven","deeltjesgrootte"],["decanteren","massadichtheid"],["uitdampen","verdampingssnelheid"],["destilleren","kookpunt"],["extraheren","oplosbaarheid"],["adsorberen","adsorptievermogen"]]},
+ {id:"t1-c-l3-vb",les:"l3",titel:"Techniek en voorbeeld",opdracht:"Verbind elke techniek met een voorbeeld uit de cursus.",
+  paren:[["zeven","pasta met een vergiet afgieten"],["filtreren","koffiezetten"],["centrifugeren","melk afromen"],["uitdampen","melk uitdampen tot melkpoeder"],["extraheren","bouillon trekken"],["adsorberen","actieve koolstof in een aquarium"],["destilleren","benzine uit aardolie"]]}
+],
+mc:[
+ ["l1","Wat is een zuivere stof?",["Een stof die bestaat uit precies één soort stof","Een stof die heel proper is","Een stof zonder kleur","Een mengsel van water en zout"],0,"In de natuurwetenschappen betekent zuiver: één soort deeltjes."],
+ ["l1","Je laat leidingwater volledig uitdampen. Er blijft een witte stof over. Wat besluit je?",["Leidingwater is een mengsel","Leidingwater is een zuivere stof","Leidingwater kookt niet","De witte stof is water"],0,"Bij gedestilleerd water (een zuivere stof) blijft niets over."],
+ ["l1","Welke is GEEN stofeigenschap?",["De vorm (kubusvormig)","Het kookpunt","De oplosbaarheid","De massadichtheid"],0,"De vorm hoort bij het voorwerp, niet bij de stof."],
+ ["l1","Wat gebeurt er met de kooktemperatuur als je meer zout aan water toevoegt?",["Ze wordt hoger","Ze wordt lager","Ze blijft 100 °C","Het water kookt niet meer"],0,"In de proef: 100 °C ➜ 103 °C ➜ 105 °C. Zoutwater heeft geen vast kookpunt."],
+ ["l1","Waarom staat zoutwater niet in de tabel met stofeigenschappen?",["Het is geen zuivere stof en kookt niet bij een vaste temperatuur","Omdat het te zout is","Omdat het niet bestaat","Omdat het een gas is"],0,"Je herkent zuivere stoffen aan hun specifiek kookpunt en smelt- of stolpunt."],
+ ["l1","Welke stof kookt bij 78 °C?",["Ethanol","Water","Ether","IJzer"],0,"Water kookt bij 100 °C, ether bij 35 °C."],
+ ["l1","Wat is massadichtheid?",["De verhouding van de massa en het volume van een stof","De massa van een voorwerp","Het volume van een vloeistof","De temperatuur waarbij een stof smelt"],0,"Daardoor zinkt een kleine spijker en drijft een groot stuk hout."],
+ ["l1","Een stof zinkt in water als haar massadichtheid … is dan die van water.",["groter","kleiner"],0,"Kleiner ➜ drijft, even groot ➜ zweeft."],
+ ["l1","Wat gebeurt er met een ijsblokje (0,917 g/cm³) in ethanol (0,791 g/cm³)?",["Het zinkt","Het drijft","Het zweeft","Het lost op"],0,"De massadichtheid van ijs is groter dan die van ethanol."],
+ ["l1","Een blokje lood en een blokje ijzer met hetzelfde volume liggen op een balans. Wat gebeurt er?",["De balans helt over naar het lood","De balans is in evenwicht","De balans helt over naar het ijzer"],0,"Lood heeft de grootste massadichtheid, dus de grootste massa."],
+ ["l1","Paraffine heeft een smeltpunt van 37 °C en een kookpunt van 370 °C. Wat is paraffine bij 120 °C?",["Vloeibaar","Vast","Gasvormig"],0,"Tussen smeltpunt en kookpunt is een stof vloeibaar."],
+ ["l1","Wat staat er in een P-zin?",["Een veiligheidsaanbeveling","Een gevaar","De prijs van het product","De naam van de fabrikant"],0,"H-zinnen gaan over gevaren, P-zinnen over voorzorg."],
+ ["l1","Op welke manieren kan een gevaarlijke stof schadelijk zijn?",["Via de mond, via inademing of via de huid","Alleen via de mond","Alleen als je ze aanraakt","Alleen als ze brandt"],0,"Daarom ga je er veilig mee om."],
+ ["l1","‘G-zinnen’ staan op een etiket voor gevaaraanduidingen.",["Waar","Niet waar"],1,"Gevaaraanduidingen zijn H-zinnen; veiligheidsaanbevelingen zijn P-zinnen."],
+ ["l2","Hoe deel je mengsels in twee groepen in?",["Op basis van de deeltjesgrootte / zichtbaarheid van de bestanddelen","Op basis van de kleur","Op basis van de temperatuur","Op basis van de prijs"],0,"Heterogeen: zichtbaar. Homogeen: niet zichtbaar."],
+ ["l2","Suikerwater is een …",["homogeen mengsel: een oplossing","heterogeen mengsel: een suspensie","zuivere stof","emulsie"],0,"De bestanddelen (suiker en water) zijn niet zichtbaar."],
+ ["l2","Wat is een emulsie?",["Een heterogeen mengsel van twee vloeistoffen","Een homogeen mengsel van twee gassen","Een mengsel van vaste stoffen","Een zuivere vloeistof"],0,"Bv. mayonaise, verse melk, olie in water na hevig schudden."],
+ ["l2","Mist is een voorbeeld van …",["nevel","rook","schuim","een legering"],0,"Nevel = fijne vloeistofdeeltjes in een gas."],
+ ["l2","Brons is een …",["legering","suspensie","gasmengsel","emulsie"],0,"Een legering = homogeen mengsel van vaste stoffen (koper + tin)."],
+ ["l2","Wat is rook?",["Een heterogeen mengsel van fijne vaste deeltjes in een gas","Een gas zonder deeltjes","Een vloeistof in een gas","Een homogeen mengsel"],0,"Bv. schoorsteenrook, sigarettenrook."],
+ ["l2","Bij een suspensie zweven de vaste deeltjes altijd in de vloeistof.",["Waar","Niet waar"],1,"Alleen tijdelijk, door te schudden."],
+ ["l2","Wanneer je een druppel Oost-Indische inkt met een vergrootglas bekijkt, zie je zwarte koolstofdeeltjes. Welk mengsel?",["Suspensie","Oplossing","Legering","Gasmengsel"],0,"Vaste deeltjes in een vloeistof die je kunt zien."],
+ ["l3","Op welke stofeigenschap steunt filtreren?",["Deeltjesgrootte","Kookpunt","Oplosbaarheid","Massadichtheid"],0,"De deeltjes die te groot zijn, blijven op het filtreerpapier."],
+ ["l3","Wat blijft er achter bij decanteren?",["De stof met de grootste massadichtheid","De stof met de kleinste massadichtheid","De stof met het laagste kookpunt","Niets"],0,"De vloeistof met de kleinste massadichtheid giet je over."],
+ ["l3","Waarom centrifugeer je een emulsie vaak?",["Twee vloeistoffen kun je niet filtreren; centrifugeren geeft sneller laagjes om te decanteren","Omdat de emulsie dan kookt","Om de vloeistoffen te mengen","Omdat filtreren sneller gaat"],0,"Centrifugeren laat een bestanddeel versneld naar de bodem zakken."],
+ ["l3","Welke vloeistof wordt eerst afgezonderd bij destilleren?",["De vloeistof met het laagste kookpunt","De vloeistof met het hoogste kookpunt","De zwaarste vloeistof","De vloeistof met de mooiste kleur"],0,"Bij wijn: ethanol (78 °C) voor water (100 °C)."],
+ ["l3","Waar komt in een destillatietoren de stof met het laagste kookpunt eruit?",["Bovenaan","Onderaan","In het midden","Nergens"],0,"De stof met het hoogste kookpunt komt onderaan eruit."],
+ ["l3","Wat is het verschil tussen uitdampen en destilleren?",["Bij uitdampen hou je de vaste stof over, bij destilleren vang je de vloeistof op","Er is geen verschil","Uitdampen is voor gassen","Destilleren is voor heterogene mengsels"],0,"Allebei voor homogene mengsels van een vaste stof en een vloeistof."],
+ ["l3","Waarom zet je thee beter met warm dan met koud water?",["In warm water lossen stoffen beter op","Warm water is zuiverder","Koud water verdampt","Warm water is zwaarder"],0,"Thee zetten = extraheren op basis van oplosbaarheid."],
+ ["l3","Wat is het nut van silicagel in een schoendoos?",["Het is een adsorptiemiddel dat vocht aan de lucht onttrekt","Het is een extractiemiddel dat geuren onttrekt","Het maakt de schoenen glanzend","Het is een gevarensymbool"],0,"Silicagel houdt vocht vast: adsorberen."],
+ ["l3","Welke twee technieken gebruik je met een slazwierder?",["Centrifugeren en filtreren","Destilleren en uitdampen","Zeven en adsorberen","Extraheren en decanteren"],0,"De sla draait rond en het water gaat door de gaatjes."],
+ ["l3","Hoe scheid je zout + olie + water?",["Eerst decanteren (olie apart), dan destilleren (water apart, zout blijft)","Eerst zeven, dan filtreren","Alleen filtreren","Eerst adsorberen, dan centrifugeren"],0,"Zo krijg je alle bestanddelen afzonderlijk."],
+ ["l3","Hoe ontstaan de kristallen op de papieren bloem uit de check-in?",["De kopersulfaatoplossing dampt uit","Door destilleren","Door centrifugeren","Door zeven"],0,"Het mengsel is een oplossing; het water verdampt en de kristallen blijven over."]
+],
+gaten:[
+ {id:"t1-g-l1",les:"l1",titel:"Materie en stoffen",
+  tekst:"Een {zuivere} stof bestaat uit precies één soort stof. Een {mengsel} bestaat uit meerdere zuivere stoffen: dat zijn de {bestanddelen}. Een eigenschap die specifiek is voor de stof, heet een {stofeigenschap}. Water kookt bij 100 °C: dat is het {kookpunt}. De verhouding van massa en volume heet de {massadichtheid}. Op een etiket gaan {H-zinnen} over de gevaren en {P-zinnen} over veiligheidsaanbevelingen.",
+  extra:["legering","destilleren","vorm"]},
+ {id:"t1-g-l2",les:"l2",titel:"Mengsels",
+  tekst:"Bij een {heterogeen} mengsel kun je de bestanddelen onderscheiden, bij een {homogeen} mengsel niet. Vast + vloeistof is een {suspensie}. Twee vloeistoffen vormen een {emulsie}. Fijne vaste deeltjes in een gas heten {rook}. Gas verdeeld in een vloeistof is {schuim}. Suikerwater is een {oplossing} en brons is een {legering}.",
+  extra:["filtreren","kookpunt","nevel"]},
+ {id:"t1-g-l3",les:"l3",titel:"Scheidingstechnieken",
+  tekst:"Scheidingstechnieken werken door een verschil in {stofeigenschappen}. Zeven en {filtreren} steunen op deeltjesgrootte. Decanteren en {centrifugeren} steunen op massadichtheid. Bij {destilleren} zonder je een vloeistof af op basis van het {kookpunt}. Thee zetten is {extraheren}, op basis van {oplosbaarheid}. Actieve koolstof houdt kleurstoffen vast: dat is {adsorberen}.",
+  extra:["emulsie","legering","massa"]}
+]
+},
+{
+id:"t4",
+titel:"T4 – Biologische feedback",
+lessen:[
+  {id:"l1", kort:"H1 · Homeostase"},
+  {id:"l2", kort:"H2.1 · Lichaamstemperatuur"},
+  {id:"l3", kort:"H2.2 · Glucosegehalte"}
+],
+kaarten:[
+ ["l1","begrip","homeostase","het geheel van processen die ervoor zorgen dat bepaalde waarden in het lichaam in balans blijven"],
+ ["l1","begrip","positief feedbacksysteem","het lichaam versterkt de verandering tot ze verdwijnt (bv. de bevalling)"],
+ ["l1","begrip","negatief feedbacksysteem","het lichaam werkt de verandering tegen of compenseert ze (bv. lichaamstemperatuur)"],
+ ["l1","begrip","hormoon","chemische stof die via het bloed vervoerd wordt en een reactie in het lichaam veroorzaakt"],
+ ["l1","begrip","feedback","het signaal dat een reactie op een verandering in gang zet (bv. van de thermostaat)"],
+ ["l1","begrip","watergehalte van het lichaam","ongeveer 65 %; drink ongeveer 1,5 liter per dag"],
+ ["l1","begrip","zuurtegraad (pH) van het bloed","tussen 7,3 en 7,4"],
+ ["l1","begrip","ideale bloeddruk","rond 120 en 80 millimeter kwikdruk"],
+ ["l1","begrip","zoutgehalte van het bloed","opletten onder 135 mmol/l: slaperig, hoofdpijn, verward"],
+ ["l2","begrip","normale lichaamstemperatuur","tussen 35,8 °C en 37,5 °C"],
+ ["l2","begrip","temperatuurcentrum","plaats in de hersenen die de lichaamstemperatuur detecteert en de reactie aanstuurt"],
+ ["l2","begrip","reactie op te warm","zweten en de bloedvaten in de huid verbreden"],
+ ["l2","begrip","reactie op te koud","rillen en de bloedvaten in de huid vernauwen"],
+ ["l2","begrip","koorts","verdedigingsreactie van het lichaam tegen ziekteverwekkers; geen ziekte maar een waarschuwingssignaal"],
+ ["l2","begrip","onderkoeling","lichaamstemperatuur onder 35 °C"],
+ ["l2","begrip","zonnesteek","te hoge lichaamstemperatuur door zonlicht, waardoor het temperatuurcentrum in de war raakt"],
+ ["l3","begrip","bloedsuikergehalte","de hoeveelheid suiker (glucose) in het bloed; moet tussen bepaalde waarden schommelen"],
+ ["l3","begrip","insuline","hormoon uit de alvleesklier dat het glucosegehalte in het bloed doet dalen"],
+ ["l3","begrip","glucagon","hormoon uit de alvleesklier dat het glucosegehalte in het bloed doet stijgen"],
+ ["l3","begrip","alvleesklier","orgaan dat de hormonen insuline en glucagon aanmaakt"],
+ ["l3","begrip","lever","orgaan dat glucose omzet in de reservestof glycogeen (en terug)"],
+ ["l3","begrip","glycogeen","reservestof in de lever, gemaakt van glucose"],
+ ["l3","begrip","hypoglycemie","te laag bloedsuikergehalte (zweten, bleek, hongerig, slaperig)"],
+ ["l3","begrip","diabetes","suikerziekte: het glucosegehalte in het bloed wordt niet goed geregeld"]
+],
+sorteer:[
+ {id:"t4-s-l1-homeo",les:"l1",titel:"Homeostase of niet?",opdracht:"Houdt het lichaam deze factor in balans (homeostase)?",
+  kolommen:["Homeostase","Geen homeostase"],
+  items:[["Lichaamstemperatuur",0],["Suikergehalte in het bloed",0],["Zuurtegraad van het bloed",0],["Bloeddruk",0],["Zoutgehalte van het bloed",0],["Watergehalte in het lichaam",0],["Tastzin",1],["Waarnemen van pijn",1],["Lichaamsmassa",1]]},
+ {id:"t4-s-l1-posneg",les:"l1",titel:"Positief of negatief?",opdracht:"Is het een positief of een negatief feedbacksysteem?",
+  kolommen:["Positief (versterken)","Negatief (tegenwerken)"],
+  items:[["De bevalling",0],["Steeds sterkere weeën zorgen voor meer hormonen",0],["De lichaamstemperatuur",1],["Het glucosegehalte in het bloed",1],["Het watergehalte in het lichaam",1],["Een thermostaat in de woonkamer",1],["Maatregelen bij te veel of te weinig festivalgangers",1]]},
+ {id:"t4-s-l2-warmkoud",les:"l2",titel:"Te warm of te koud?",opdracht:"Hoort de reactie van het lichaam bij een warme of een koude omgeving?",
+  kolommen:["Te warm","Te koud"],
+  items:[["De zweetklieren produceren zweet",0],["De bloedvaten verbreden",0],["Door verdamping wordt warmte van de huid weggenomen",0],["Een grotere oppervlakte om warmte af te geven",0],["De bloedvaten vernauwen",1],["Je begint te rillen",1],["De spieren van de kaken trekken snel samen",1],["De spieren produceren warmte",1]]},
+ {id:"t4-s-l2-situatie",les:"l2",titel:"Te hoge of te lage temperatuur?",opdracht:"Is de lichaamstemperatuur in deze situatie te hoog of te laag?",
+  kolommen:["Te hoog","Te laag"],
+  items:[["Koorts",0],["Zonnesteek",0],["Een kind alleen in een warme auto",0],["Onderkoeling",1],["Lichaamstemperatuur onder 35 °C",1],["Weinig bloedtoevoer naar vingers en tenen",1]]},
+ {id:"t4-s-l3-hooglaag",les:"l3",titel:"Bloedsuiker te hoog of te laag?",opdracht:"Wat gebeurt er als de bloedsuiker te hoog of te laag is?",
+  kolommen:["Te hoog","Te laag"],
+  items:[["De alvleesklier maakt insuline",0],["De lever slaat glucose op als glycogeen",0],["De cellen nemen extra glucose op",0],["Na een maaltijd",0],["De alvleesklier maakt glucagon",1],["De lever zet glycogeen om in glucose",1],["Na lang niet eten of intensief sporten",1],["Zweten, bleek en hongerig (hypoglycemie)",1]]},
+ {id:"t4-s-l3-orgaan",les:"l3",titel:"Alvleesklier, lever of bloedvat?",opdracht:"Welk lichaamsdeel doet dit?",
+  kolommen:["Alvleesklier","Lever","Bloedvat"],
+  items:[["Maakt insuline",0],["Maakt glucagon",0],["Slaat glucose op als glycogeen",1],["Zet glycogeen om in glucose",1],["Vervoert de hormonen naar de rest van het lichaam",2],["Hierlangs worden insuline en glucagon vervoerd",2]]}
+],
+volgorde:[
+ {id:"t4-v-warm",les:"l2",titel:"Reactie op een te hoge temperatuur",opdracht:"Zet de fasen in de juiste volgorde.",
+  items:["Het temperatuurcentrum in de hersenen detecteert de temperatuurverandering","Hormonen komen vrij in het bloed","Zweetklieren worden geactiveerd en produceren zweet","Door verdamping wordt warmte aan de huid onttrokken"]},
+ {id:"t4-v-bevalling",les:"l1",titel:"De bevalling",opdracht:"Zet het positieve feedbacksysteem in de juiste volgorde.",
+  items:["Het hoofdje van het kind drukt tegen de baarmoederhals","Er worden hormonen geproduceerd","De hormonen veroorzaken weeën","Sterkere weeën zorgen voor nog meer hormonen","De baby wordt geboren"]},
+ {id:"t4-v-hoog",les:"l3",titel:"Bloedsuiker te hoog",opdracht:"Zet in de juiste volgorde.",
+  items:["Suikerrijk voedsel eten","Het bloedsuikergehalte is te hoog","De alvleesklier produceert insuline","Insuline stimuleert de lever en de cellen om glucose op te nemen","Het bloedsuikergehalte daalt"]},
+ {id:"t4-v-laag",les:"l3",titel:"Bloedsuiker te laag",opdracht:"Zet in de juiste volgorde.",
+  items:["Het bloedsuikergehalte is te laag","De alvleesklier produceert glucagon","Glucagon stimuleert de lever om glycogeen om te zetten in glucose","De lever geeft glucose af aan het bloed","Het bloedsuikergehalte stijgt"]}
+],
+verbind:[
+ {id:"t4-c-l1-begr",les:"l1",titel:"Begrippen van hoofdstuk 1",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["homeostase","lichaamswaarden in evenwicht houden"],["negatief feedbacksysteem","veranderingen tegenwerken tot ze verdwijnen"],["positief feedbacksysteem","veranderingen versterken tot ze verdwijnen"],["hormoon","chemische stof die via het bloed werkt"]]},
+ {id:"t4-c-l1-waarden",les:"l1",titel:"Wie ben ik?",opdracht:"Welk voorbeeld van homeostase wordt beschreven?",
+  paren:[["bloeddruk","ideaal rond 120 en 80 mm kwikdruk"],["zoutgehalte","opletten onder 135 mmol/l"],["zuurtegraad (pH)","tussen 7,3 en 7,4"],["vochtgehalte","te laag: je krijgt dorst"],["lichaamstemperatuur","tussen 35,8 en 37,5 °C"]]},
+ {id:"t4-c-l2-begr",les:"l2",titel:"Lichaamstemperatuur",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["temperatuurcentrum","detecteert de temperatuur in de hersenen"],["hormonen","geven informatie door via het bloed"],["lichaamstemperatuur","stabiele temperatuur in het lichaam"],["onderkoeling","onder 35 °C"],["koorts","verdedigingsreactie tegen ziekteverwekkers"]]},
+ {id:"t4-c-l2-waarom",les:"l2",titel:"Waarom werkt het?",opdracht:"Verbind de reactie van het lichaam met de juiste uitleg.",
+  paren:[["zweten","verdamping neemt warmte van de huid weg"],["bloedvaten verbreden","grotere oppervlakte om warmte af te geven"],["bloedvaten vernauwen","kleinere oppervlakte om warmte af te geven"],["rillen","spieren produceren warmte"]]},
+ {id:"t4-c-l3-begr",les:"l3",titel:"Glucosegehalte",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["insuline","doet het glucosegehalte dalen"],["glucagon","doet het glucosegehalte stijgen"],["bloedsuikergehalte","hoeveelheid suiker in het bloed"],["glycogeen","reservestof in de lever"],["diabetes","suikerziekte"]]}
+],
+mc:[
+ ["l1","Wat is homeostase?",["Het geheel van processen die waarden in het lichaam in balans houden","Een ziekte van het bloed","Een hormoon uit de hersenen","De temperatuur van een kamer"],0,"Niet te hoog en niet te laag ten opzichte van een ideale waarde."],
+ ["l1","Wat doet het lichaam bij een negatief feedbacksysteem?",["Het werkt de verandering tegen","Het versterkt de verandering","Het doet niets","Het wordt ziek"],0,"Negatief betekent hier ‘tegen’, niet ‘slecht’."],
+ ["l1","Welk voorbeeld is een positief feedbacksysteem?",["De bevalling","De lichaamstemperatuur","Het glucosegehalte in het bloed","Het watergehalte"],0,"De weeën worden steeds sterker tot de baby geboren is."],
+ ["l1","Een negatief feedbacksysteem heeft nadelige gevolgen voor het lichaam.",["Waar","Niet waar"],1,"Het houdt het lichaam net in balans door veranderingen tegen te werken."],
+ ["l1","Wat is een hormoon?",["Een chemische stof die via het bloed vervoerd wordt en een reactie veroorzaakt","Een afvalproduct van de cellen","Een orgaan in de buik","Een soort bloedcel"],0,"Bv. insuline, glucagon, slaaphormoon."],
+ ["l1","Hoe moet de hoeveelheid slaaphormoon zijn om goed te functioneren?",["Tussen bepaalde waarden: ’s avonds veel, overdag weinig","Altijd hoog","Altijd laag","Altijd precies hetzelfde"],0,"Ook dat is homeostase."],
+ ["l1","Hoeveel procent water bevat het lichaam ongeveer?",["65 %","10 %","35 %","95 %"],0,"Drink ongeveer 1,5 liter water per dag."],
+ ["l1","Welke van deze hoort NIET bij de homeostase?",["Tastzin","Bloeddruk","Zoutgehalte van het bloed","Lichaamstemperatuur"],0,"Ook pijn waarnemen en lichaamsmassa horen er niet bij."],
+ ["l1","De thermostaat stuurt bij 18 °C een signaal naar de verwarming. Hoe heet dat signaal?",["Feedback","Feedforward","Evaluatie","Homeostase"],0,"De daling van de temperatuur wordt zo tegengewerkt."],
+ ["l2","Tussen welke waarden moet de lichaamstemperatuur blijven?",["35,8 °C en 37,5 °C","30 °C en 35 °C","37,5 °C en 40 °C","20 °C en 37 °C"],0,"Daarbuiten reageert het lichaam."],
+ ["l2","Wat detecteert dat de lichaamstemperatuur te hoog wordt?",["Het temperatuurcentrum in de hersenen","De huid","Het gevoelscentrum in de hersenen","De zweetklieren"],0,"Het temperatuurcentrum zet daarna de hormoonproductie in gang."],
+ ["l2","Hoe krijgen de bloedvaten, spieren en zweetklieren het bevel om te reageren?",["Via hormonen in het bloed","Via de huid","Via het ademhalingsstelsel","Ze reageren vanzelf"],0,"Het temperatuurcentrum zet de hormoonproductie in gang."],
+ ["l2","Hoe reageert het lichaam als het te warm is?",["Zweten en de bloedvaten verbreden","Rillen en de bloedvaten vernauwen","Kippenvel krijgen","Minder drinken"],0,"Zo verliest het lichaam warmte."],
+ ["l2","Waarom helpt zweten om af te koelen?",["Door verdamping wordt warmte van je huid weggenomen","Zweet is koud","Zweet vernauwt de bloedvaten","Zweet maakt warmte"],0,"Daarom krijg je ook dorst: je verliest vocht."],
+ ["l2","Waarom vernauwen de bloedvaten als je het koud hebt?",["Zo is de oppervlakte om warmte af te geven kleiner","Zo maak je meer zweet","Zo stroomt er meer bloed naar de huid","Om de huid rood te maken"],0,"Het lichaam houdt zo warmte vast."],
+ ["l2","Waarom spreek je bij de regeling van de lichaamstemperatuur van een negatief feedbacksysteem?",["De veranderingen worden tegengewerkt door de reactie van het lichaam","Het lichaam krijgt negatieve informatie","Het lichaam reageert slecht","Het heeft nadelige gevolgen"],0,"Te warm ➜ afkoelen, te koud ➜ opwarmen."],
+ ["l2","Wat drink je beter op een warme dag om af te koelen?",["Lauwe thee","IJskoud water"],0,"Van lauwe dranken blijf je zweten en blijven de bloedvaten open."],
+ ["l2","Koorts is een ziekte.",["Waar","Niet waar"],1,"Koorts is een waarschuwingssignaal en een verdedigingsreactie tegen ziekteverwekkers."],
+ ["l2","Vanaf welke temperatuur kan koorts gevaarlijk worden?",["Boven 40 °C","Boven 37 °C","Boven 35 °C","Boven 38 °C"],0,"De werking van de hersenen en andere organen kan verstoord raken."],
+ ["l2","Wat is de oorzaak van een zonnesteek?",["Een te hoge lichaamstemperatuur door zonlicht, waardoor het temperatuurcentrum in de war raakt","De zonnestralen steken door je huid","De uv-stralen tasten je huid aan","Te veel water drinken"],0,"Voorkomen: zonnecrème, voldoende drinken, lichte kleding."],
+ ["l2","Waarom kunnen vingers en tenen afsterven bij onderkoeling?",["De bloedvaten vernauwen, waardoor ze te weinig zuurstofgas krijgen","Omdat ze bevriezen tot ijs","Door te veel zweet","Door te veel suiker"],0,"Het lichaam houdt de warmte in het centrum."],
+ ["l3","Wanneer is het glucosegehalte in het bloed hoog?",["Na een maaltijd","Na lang niet eten","Na een nacht slapen","Na intensief sporten"],0,"Dan maakt de alvleesklier insuline."],
+ ["l3","Welk orgaan maakt insuline en glucagon?",["De alvleesklier","De lever","De nieren","Het hart"],0,"De lever slaat glucose op of geeft ze af."],
+ ["l3","Wat doet insuline?",["Het doet het glucosegehalte in het bloed dalen","Het doet het glucosegehalte stijgen","Het verhoogt de lichaamstemperatuur","Het maakt zweet"],0,"De lever slaat glucose op als glycogeen en de cellen nemen extra glucose op."],
+ ["l3","Wat doet glucagon in de lever?",["Het laat glycogeen omzetten in glucose, die naar het bloed gaat","Het slaat glucose op als glycogeen","Het maakt insuline","Het breekt de lever af"],0,"Zo stijgt het glucosegehalte in het bloed."],
+ ["l3","Wat gebeurt er in het bloed tijdens een maaltijd?",["Glucose stijgt, insuline stijgt, glucagon daalt","Glucose daalt, insuline daalt, glucagon stijgt","Alles blijft gelijk","Glucose stijgt, insuline daalt"],0,"Zo zie je het in de grafiek van oefening 20."],
+ ["l3","Waarom is de regeling van het bloedsuikergehalte een negatief feedbacksysteem?",["Stijgt het, dan daalt het weer; daalt het, dan stijgt het weer: de veranderingen worden tegengewerkt","Omdat suiker ongezond is","Omdat de waarde steeds hoger wordt","Omdat het lichaam niets doet"],0,"Net zoals bij de lichaamstemperatuur."],
+ ["l3","Wat kun je zelf doen bij een te laag glucosegehalte?",["Iets eten, zodat je weer suikers opneemt","Insuline inspuiten","Gaan sporten","Een koude douche nemen"],0,"Het lichaam zelf maakt dan glucagon."],
+ ["l3","Wat moet een diabetespatiënt doen bij een te hoog glucosegehalte?",["Insuline inspuiten","Cola drinken","Druivensuiker eten","Niets"],0,"Bij een te laag glucosegehalte neemt hij voedsel met veel suikers."],
+ ["l3","Welke symptomen kunnen op diabetes wijzen?",["Hoofdpijn, duizeligheid, vermoeidheid en vaak plassen","Koorts en rillen","Kippenvel en klappertanden","Rode ogen en niezen"],0,"Controle gebeurt met een prikje of permanent."]
+],
+gaten:[
+ {id:"t4-g-l1",les:"l1",titel:"Homeostase en feedback",
+  tekst:"Het geheel van processen die waarden in het lichaam in balans houden, heet {homeostase}. Bij een {positief} feedbacksysteem wordt de verandering versterkt, zoals bij de {bevalling}. Bij een {negatief} feedbacksysteem wordt de verandering {tegengewerkt}, zoals bij de {lichaamstemperatuur}. Een {hormoon} is een chemische stof die via het {bloed} vervoerd wordt.",
+  extra:["insuline","versterkt","lever"]},
+ {id:"t4-g-l2",les:"l2",titel:"Lichaamstemperatuur",
+  tekst:"De lichaamstemperatuur moet tussen 35,8 °C en {37,5} °C blijven. Het {temperatuurcentrum} in de hersenen detecteert een verandering. Is het te warm, dan ga je {zweten} en {verbreden} de bloedvaten. Is het te koud, dan ga je {rillen} en {vernauwen} de bloedvaten. Op een warme dag drink je beter {lauwe} thee.",
+  extra:["glucagon","40","ijskoude"]},
+ {id:"t4-g-l3",les:"l3",titel:"Glucosegehalte in het bloed",
+  tekst:"Na een maaltijd is het glucosegehalte {hoog}. De {alvleesklier} maakt dan {insuline}. Die laat de {lever} glucose opslaan als {glycogeen}. Is het glucosegehalte te laag, dan maakt de alvleesklier {glucagon}. Een ziekte waarbij dit niet goed geregeld wordt, heet {diabetes}.",
+  extra:["zweet","temperatuurcentrum","laag"]}
+]
+}
+];
+
+/* =====================================================================
+   APP
+   ===================================================================== */
+const app = document.getElementById("app");
+const KEY = "natuurwetenschappen-oefenen-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+function initStore(){ store.best = store.best || {}; store.known = store.known || {}; store.days = store.days || {}; store.log = store.log || []; store.err = store.err || {}; }
+initStore();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function saveBest(id, pct){ store.best[id] = Math.max(store.best[id] || 0, pct); save(); }
+
+/* ---- bijhouden voor het overzicht ---- */
+const DOW = ["zo","ma","di","wo","do","vr","za"];
+const pad2 = n => String(n).padStart(2, "0");
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+const keyDate = k => new Date(k + "T12:00:00");
+function lastKeys(n){ const d = new Date(); d.setHours(12, 0, 0, 0); const out = []; for (let i = 0; i < n; i++) { out.push(dayKey(d)); d.setDate(d.getDate() - 1); } return out.reverse(); }
+function fmtDur(ms){ const m = Math.round(ms / 60000); if (ms > 0 && m < 1) return "< 1 min"; return m < 60 ? m + " min" : Math.floor(m / 60) + " u " + (m % 60) + " min"; }
+function fmtDate(t, time){ const d = new Date(t); let s = DOW[d.getDay()] + " " + d.getDate() + " " + d.toLocaleDateString("nl-BE", {month:"short"}).replace(".", ""); if (time) s += ", " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); return s; }
+let cur = null, lastT = 0;
+// start van een oefenbeurt
+function begin(type, titel, lesId){
+  const now = Date.now();
+  cur = {t0:now, t1:now, h:H.id, type, titel, les:lesId, ms:0, a:0, ok:0, pct:null};
+  store.log = store.log.filter(r => r.a > 0);
+  store.log.unshift(cur); store.log = store.log.slice(0, 80); lastT = now; save();
+}
+// één antwoord: telt tijd (max. 90 s per antwoord) en houdt fouten bij
+function rec(key, label, juist, ok){
+  const now = Date.now(), dt = Math.min(Math.max(now - (lastT || now), 0), 90000); lastT = now;
+  const dk = dayKey(now), d = store.days[dk] = store.days[dk] || {ms:0, a:0, ok:0};
+  d.ms += dt; d.a++; if (ok) d.ok++;
+  if (cur) { cur.ms += dt; cur.a++; if (ok) cur.ok++; cur.t1 = now; }
+  const k = H.id + "|" + key, e = store.err[k] = store.err[k] || {r:0, w:0};
+  e.label = label; e.juist = juist; if (ok) e.r++; else e.w++; e.l = ok ? 1 : 0;
+  save();
+}
+function endRun(pct){ if (cur) { cur.pct = pct; cur.fin = true; save(); } }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Normaliseer data
+HOOFDSTUKKEN.forEach(H => {
+  H.kaarten = H.kaarten.map(([les, t, v, a]) => ({les, t, v, a, id: H.id + "|" + v}));
+  H.mc = H.mc.map(([les, v, o, a, u]) => ({les, v, o, a, u}));
+  H.sorteer.forEach(s => s.items = s.items.map(([t, k], i) => ({t, k, i})));
+});
+
+let H = HOOFDSTUKKEN.find(h => h.id === store.hfd) || HOOFDSTUKKEN[0];
+let les = "alle";
+let act = {};
+const inItem = x => les === "alle" || x.les === les;
+const inSet = s => les === "alle" || s.les === les;
+const lesNaam = id => id === "mix" ? "Hele thema" : (H.lessen.find(l => l.id === id) || {}).kort || "";
+
+app.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const f = act[el.dataset.act];
+  if (f) f(el.dataset, el);
+});
+app.addEventListener("dragstart", e => { const el = e.target.closest("[data-drag]"); if (el && act.dragstart) act.dragstart(el.dataset); });
+app.addEventListener("dragover", e => { if (e.target.closest("[data-drop]")) e.preventDefault(); });
+app.addEventListener("drop", e => { const el = e.target.closest("[data-drop]"); if (el && act.drop) { e.preventDefault(); act.drop(el.dataset); } });
+document.addEventListener("keydown", e => { if (act.key) act.key(e); });
+
+function view(html, scroll){ app.innerHTML = html; if (scroll) window.scrollTo(0, 0); }
+function shell(title, sub, body){
+  return `<header class="bar"><button class="back" data-act="back" aria-label="Terug">← Terug</button><div><h1>${esc(title)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}</div></header>${body}`;
+}
+function badge(id){
+  const b = store.best[id];
+  if (b === undefined) return `<span class="badge">nieuw</span>`;
+  return `<span class="badge ${b >= 90 ? "ok" : "mid"}">${b === 100 ? "★ " : ""}${b}%</span>`;
+}
+
+const TYPES = [
+  {id:"kaarten", naam:"Flashcards", ico:"🃏", uitleg:"Begrippen, personen en jaartallen"},
+  {id:"sorteer", naam:"Sorteren", ico:"🗂️", uitleg:"Leg elk kaartje in de juiste kolom"},
+  {id:"volgorde", naam:"Volgorde", ico:"🔢", uitleg:"Zet in de juiste volgorde"},
+  {id:"verbind", naam:"Verbinden", ico:"🔗", uitleg:"Zoek wat bij elkaar hoort"},
+  {id:"mc", naam:"Meerkeuze", ico:"✅", uitleg:"Kies het juiste antwoord, met uitleg"},
+  {id:"gaten", naam:"Gatentekst", ico:"✏️", uitleg:"Vul de kernwoorden in"},
+  {id:"toets", naam:"Mini-toets", ico:"🎯", uitleg:"10 vragen door elkaar, met score"}
+];
+
+/* ---------------- HOME ---------------- */
+function home(){
+  const chips = [["alle","Alles"], ...H.lessen.map(l => [l.id, l.kort])]
+    .map(([id, n]) => `<button class="chip ${les === id ? "on" : ""}" data-act="les" data-id="${id}">${esc(n)}</button>`).join("");
+  const tiles = TYPES.map(T => {
+    let meta = "", prog = "";
+    if (T.id === "kaarten") {
+      const c = H.kaarten.filter(inItem); const k = c.filter(x => store.known[x.id]).length;
+      meta = `${c.length} kaarten`; prog = `${k}/${c.length} gekend`;
+    } else if (T.id === "mc") {
+      const n = H.mc.filter(inItem).length; meta = `${n} vragen`;
+      const b = store.best["mc|" + H.id + "|" + les]; prog = b !== undefined ? `beste: ${b}%` : "";
+    } else if (T.id === "toets") {
+      meta = "alles door elkaar"; const b = store.best["toets|" + H.id + "|" + les]; prog = b !== undefined ? `beste: ${b}%` : "";
+    } else {
+      const s = H[T.id].filter(inSet); const d = s.filter(x => store.best[x.id] !== undefined).length;
+      meta = `${s.length} oefeningen`; prog = `${d}/${s.length} gedaan`;
+    }
+    return `<button class="tile" data-act="open" data-type="${T.id}"><span class="ico">${T.ico}</span><b>${T.naam}</b><span class="meta">${T.uitleg} · ${meta}</span>${prog ? `<span class="prog">${prog}</span>` : ""}</button>`;
+  }).join("");
+  const seg = HOOFDSTUKKEN.length > 1
+    ? `<div class="seg" role="tablist" aria-label="Hoofdstuk">${HOOFDSTUKKEN.map(h => { const [code, naam] = h.titel.split(" – "); return `<button class="${h === H ? "on" : ""}" data-act="hfd" data-id="${h.id}" role="tab" aria-selected="${h === H}"><b>${esc(code)}</b><small>${esc(naam || "")}</small></button>`; }).join("")}</div>` : "";
+  view(`<div class="top"><div><h1>Natuurwetenschappen oefenen</h1><p class="sub">${esc(H.titel)}</p></div></div>
+    ${seg}<div class="chips">${chips}</div><div class="tiles">${tiles}</div>
+    <footer><span>Je vooruitgang wordt bewaard op dit toestel.</span><span class="links"><button data-act="stats">Overzicht</button><button data-act="reset">Vooruitgang wissen</button></span></footer>`, true);
+  act = {
+    hfd: d => { H = HOOFDSTUKKEN.find(h => h.id === d.id); store.hfd = H.id; save(); les = "alle"; home(); },
+    les: d => { les = d.id; home(); },
+    open: d => {
+      if (d.type === "kaarten") return kaarten();
+      if (d.type === "mc") return meerkeuze();
+      if (d.type === "toets") return toets();
+      setList(d.type);
+    },
+    stats: overzicht,
+    reset: () => { if (confirm("Alle vooruitgang wissen?")) { store = {}; initStore(); cur = null; save(); home(); } }
+  };
+}
+
+/* ---------------- OVERZICHT ---------------- */
+function overzicht(){
+  const sum = keys => keys.reduce((o, k) => { const d = store.days[k]; if (d && d.a) { o.ms += d.ms; o.a += d.a; o.ok += d.ok; o.n++; } return o; }, {ms:0, a:0, ok:0, n:0});
+  const today = sum([dayKey(Date.now())]), week = sum(lastKeys(7)), all = sum(Object.keys(store.days));
+  const tile = (k, o, extra) => `<div class="ktile"><div class="k">${k}</div><div class="v">${fmtDur(o.ms)}</div><div class="s">${o.a} antwoord${o.a === 1 ? "" : "en"}${extra ? "<br>" + extra : ""}</div></div>`;
+  const ks = lastKeys(14), vals = ks.map(k => store.days[k] || {ms:0, a:0, ok:0});
+  const top = Math.max(10, Math.ceil(Math.max(0, ...vals.map(v => v.ms / 60000)) / 10) * 10);
+  const bars = ks.map((k, i) => { const m = vals[i].ms / 60000; return `<button class="b ${m ? "" : "zero"}" data-act="dag" data-i="${i}" aria-label="${fmtDate(keyDate(k))}: ${fmtDur(vals[i].ms)}"><i style="height:${m ? Math.max(3, 100 * m / top) + "%" : "2px"}"></i></button>`; }).join("");
+  const days = ks.map((k, i) => `<span class="${i === 13 ? "today" : ""}">${DOW[keyDate(k).getDay()]}</span>`).join("");
+  const readout = i => { const v = vals[i]; return `<b>${i === 13 ? "Vandaag" : fmtDate(keyDate(ks[i]))}</b> · ` + (v.a ? `${fmtDur(v.ms)} · ${v.a} antwoorden · ${Math.round(100 * v.ok / v.a)}% juist` : "niet geoefend"); };
+
+  // per les
+  const setTypes = ["sorteer", "volgorde", "verbind", "gaten"];
+  const lessen = HOOFDSTUKKEN.map(HC => `<li class="hchap">${esc(HC.titel)}</li>` + HC.lessen.concat([{id:"mix", kort:"Hele thema"}]).map(L => {
+    const cs = HC.kaarten.filter(k => k.les === L.id), known = cs.filter(k => store.known[k.id]).length;
+    const sets = setTypes.flatMap(t => HC[t].filter(s => s.les === L.id));
+    const done = sets.filter(s => store.best[s.id] !== undefined);
+    const avg = done.length ? Math.round(done.reduce((a, s) => a + store.best[s.id], 0) / done.length) : null;
+    const sk = L.id === "mix" ? "alle" : L.id;
+    const mc = store.best["mc|" + HC.id + "|" + sk], tt = store.best["toets|" + HC.id + "|" + sk];
+    const pct = (cs.length ? known / cs.length : 0) * 50 + (sets.length ? done.length / sets.length : 0) * 50;
+    const lines = [];
+    if (cs.length) lines.push(`Flashcards: <b>${known}/${cs.length}</b> gekend`);
+    if (sets.length) lines.push(`Oefeningen: <b>${done.length}/${sets.length}</b> gedaan${avg !== null ? ` · gemiddeld ${avg}%` : ""}`);
+    lines.push(`Meerkeuze${L.id === "mix" ? " (alles)" : ""}: ${mc !== undefined ? `<b>${mc}%</b>` : "—"} · Mini-toets${L.id === "mix" ? " (alles)" : ""}: ${tt !== undefined ? `<b>${tt}%</b>` : "—"}`);
+    return `<li><div class="t1"><span>${esc(L.kort)}</span><b>${Math.round(pct)}%</b></div><div class="track"><i style="width:${pct}%"></i></div><div class="t2">${lines.join("<br>")}</div></li>`;
+  }).join("")).join("");
+
+  // oefenbeurten
+  const runs = store.log.filter(r => r.a > 0).slice(0, 40).map(r => {
+    const status = r.fin ? `<span class="badge ${r.pct >= 90 ? "ok" : "mid"}">${r.pct}%</span>`
+      : r.type === "Flashcards" ? `<span class="badge">${r.ok}/${r.a} gekend</span>` : `<span class="badge">gestopt</span>`;
+    return `<li><div class="r1"><b>${fmtDate(r.t0, true)}</b><span>${fmtDur(r.ms)} · ${r.a} antw.</span></div><div class="r2">${esc((r.h || "").toUpperCase())} · ${esc(r.type)} · ${esc(r.titel)}</div><div class="r3">${status}</div></li>`;
+  }).join("") || `<li class="empty">Nog niets geoefend op dit toestel.</li>`;
+
+  // moeilijkst
+  const ratio = e => e.w / (e.r + e.w);
+  const hard = Object.entries(store.err).filter(([k, e]) => e.w > 0)
+    .sort((a, b) => b[1].w - a[1].w || ratio(b[1]) - ratio(a[1])).slice(0, 15).map(([k, e]) =>
+      `<li><div><span class="hl"><small style="color:var(--muted)">${esc(k.split("|")[0].toUpperCase())}</small> ${esc(e.label)}</span><span class="hj">➜ ${esc(e.juist)}</span></div><span class="x">${e.w}× fout<small>${e.r}× juist${e.l === 1 ? " · laatst juist" : " · laatst fout"}</small></span></li>`).join("")
+    || `<li class="empty">Nog geen fouten.</li>`;
+
+  view(shell("Overzicht", "Alle thema's", `
+    <div class="box"><h2>Oefentijd</h2><div class="ktiles">${tile("Vandaag", today, "")}${tile("7 dagen", week, `${week.n} dag${week.n === 1 ? "" : "en"} geoefend`)}${tile("Totaal", all, all.a ? `${Math.round(100 * all.ok / all.a)}% juist` : "")}</div>
+      <div class="read" id="k-read">${readout(13)}</div>
+      <div class="plot"><span class="ytop">${top} min</span><div class="bars">${bars}</div></div><div class="days">${days}</div>
+      <p class="note">Minuten per dag, laatste 14 dagen. Tik op een dag voor details. Alleen actieve tijd telt: per antwoord maximaal anderhalve minuut.</p></div>
+    <div class="box"><h2>Per les</h2><ul class="tlist">${lessen}</ul><p class="note">Gekend = bij de flashcards de laatste keer ‘Kende ik’. Percentage = helft flashcards, helft oefeningen gedaan.</p></div>
+    <div class="box"><h2>Oefenbeurten</h2><ul class="rlist">${runs}</ul></div>
+    <div class="box"><h2>Wat nog moeilijk is</h2><ul class="hard">${hard}</ul></div>
+    <p class="note center">Deze gegevens staan alleen op dit toestel, in deze browser.</p>`), true);
+  act = { back: home, dag: d => { app.querySelector("#k-read").innerHTML = readout(+d.i); app.querySelectorAll(".bars .b").forEach(b => b.classList.toggle("sel", b.dataset.i === d.i)); } };
+}
+
+/* ---------------- LIJST VAN OEFENINGEN ---------------- */
+function setList(type){
+  const T = TYPES.find(t => t.id === type);
+  const sets = H[type].filter(inSet);
+  const items = sets.map(s => `<button class="item" data-act="start" data-id="${s.id}"><span><b>${esc(s.titel)}</b><small>${esc(lesNaam(s.les))}</small></span>${badge(s.id)}</button>`).join("");
+  view(shell(T.naam, T.uitleg, `<div class="list">${items || '<p class="empty">Nog geen oefeningen voor deze les.</p>'}</div>`), true);
+  const starters = {sorteer, volgorde, verbind, gaten};
+  act = { back: home, start: d => starters[type](H[type].find(s => s.id === d.id), () => setList(type)) };
+}
+
+/* ---------------- RESULTAAT ---------------- */
+function resultaat(title, pct, extra, retry, back){
+  const cls = pct >= 90 ? "ok" : pct >= 60 ? "mid" : "low";
+  const msg = pct === 100 ? "Perfect! 🎉" : pct >= 90 ? "Heel goed! 💪" : pct >= 60 ? "Goed bezig. Oefen de fouten nog eens." : "Lees dit stuk nog eens na in de leestekst en probeer opnieuw.";
+  view(shell(title, "", `<div class="result"><div class="score ${cls}">${pct}%</div><p class="msg">${msg}</p>${extra || ""}
+    <div class="row center"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`), true);
+  act = {retry, back};
+}
+
+/* ---------------- FLASHCARDS ---------------- */
+function kaarten(){
+  let filter = "alle", omgekeerd = false, alleenNieuw = false;
+  let queue = [], flipped = false, total = 0, gekend = 0;
+  function build(){
+    let c = H.kaarten.filter(inItem).filter(k => filter === "alle" || k.t === filter);
+    if (alleenNieuw) c = c.filter(k => !store.known[k.id]);
+    queue = shuffle(c); total = queue.length; gekend = 0; flipped = false;
+    begin("Flashcards", lesNaam(les) || "Alles", les);
+  }
+  const typeNaam = {begrip:"Begrip", persoon:"Persoon", datum:"Jaartal"};
+  function render(){
+    const fchips = [["alle","Alles"],["begrip","Begrippen"],["persoon","Personen"],["datum","Jaartallen"]]
+      .filter(([id]) => id === "alle" || H.kaarten.some(k => k.t === id))
+      .map(([id, n]) => `<button class="toggle ${filter === id ? "on" : ""}" data-act="filter" data-id="${id}">${n}</button>`).join("");
+    const opts = `<div class="opts">${fchips}<button class="toggle ${omgekeerd ? "on" : ""}" data-act="omk">⇄ Omgekeerd</button><button class="toggle ${alleenNieuw ? "on" : ""}" data-act="nieuw">Alleen nog niet gekend</button></div>`;
+    if (!queue.length) {
+      view(shell("Flashcards", lesNaam(les) || "Alles", opts + `<div class="result"><div class="score ok">${total ? "Klaar!" : "—"}</div><p class="msg">${total ? `Je hebt alle ${total} kaarten doorlopen.` : "Geen kaarten met deze keuze."}</p><div class="row center"><button class="btn primary" data-act="again">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`));
+      return;
+    }
+    const k = queue[0];
+    const voor = omgekeerd ? k.a : k.v, achter = omgekeerd ? k.v : k.a;
+    view(shell("Flashcards", lesNaam(les) || "Alles", opts +
+      `<div class="counter"><span>Nog ${queue.length} kaarten</span><span>✓ ${gekend} gekend</span></div>
+      <button class="flash" data-act="flip" aria-live="polite"><span class="kind">${typeNaam[k.t]}</span>
+        <div class="front">${esc(voor)}</div>${flipped ? `<div class="backside">${esc(achter)}</div>` : `<span class="hint">Tik om om te draaien (spatie)</span>`}</button>
+      ${flipped ? `<div class="row center"><button class="btn bad" data-act="nog">✗ Nog niet</button><button class="btn good" data-act="ok">✓ Kende ik</button></div>` : ""}`));
+  }
+  function answer(ok){
+    const k = queue.shift();
+    store.known[k.id] = ok; rec("k|" + k.v, k.v, k.a, ok);
+    if (ok) gekend++; else queue.splice(Math.min(3, queue.length), 0, k);
+    flipped = false; render();
+  }
+  build(); render(); window.scrollTo(0, 0);
+  act = {
+    back: home,
+    flip: () => { flipped = !flipped; render(); },
+    ok: () => answer(true), nog: () => answer(false),
+    filter: d => { filter = d.id; build(); render(); },
+    omk: () => { omgekeerd = !omgekeerd; flipped = false; render(); },
+    nieuw: () => { alleenNieuw = !alleenNieuw; build(); render(); },
+    again: () => { build(); render(); },
+    key: e => {
+      if (!queue.length) return;
+      if (e.key === " ") { e.preventDefault(); flipped = !flipped; render(); }
+      else if (flipped && e.key === "ArrowRight") answer(true);
+      else if (flipped && e.key === "ArrowLeft") answer(false);
+    }
+  };
+}
+
+/* ---------------- SORTEREN ---------------- */
+function sorteer(set, back){
+  let pool, placed, sel, fout, msg, flash;
+  function reset(){ pool = shuffle(set.items); placed = set.kolommen.map(() => []); sel = null; fout = new Set(); msg = ""; flash = null; begin("Sorteren", set.titel, set.les); }
+  function render(){
+    if (!pool.length) return finish();
+    const chips = pool.map(it => `<button class="card-chip ${sel === it.i ? "sel" : ""} ${fout.has(it.i) ? "wasbad" : ""}" draggable="true" data-drag data-act="pick" data-i="${it.i}">${esc(it.t)}</button>`).join("");
+    const cols = set.kolommen.map((k, ci) => `<button class="col ${sel !== null ? "armed" : ""} ${flash && flash.k === ci ? flash.cls : ""}" data-drop data-act="drop" data-k="${ci}"><h3>${esc(k)}</h3>${placed[ci].map(it => `<span class="card-chip placed">${esc(it.t)}</span>`).join("")}</button>`).join("");
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}<br><small>Tik op een kaartje en dan op de juiste kolom (op een computer kun je ook slepen).</small></div>
+      <div class="pool">${chips}</div><div class="msg ${msg.cls || ""}">${esc(msg.t || "")}</div><div class="cols">${cols}</div>`));
+    flash = null;
+  }
+  function drop(k){
+    if (sel === null) { msg = {t:"Tik eerst op een kaartje.", cls:"bad"}; return render(); }
+    const it = pool.find(x => x.i === sel);
+    rec("s|" + set.id + "|" + it.i, it.t, set.kolommen[it.k], it.k === k);
+    if (it.k === k) { placed[k].push(it); pool = pool.filter(x => x !== it); msg = {t:"Juist! ✓", cls:"good"}; flash = {k, cls:"flash-good"}; }
+    else { fout.add(it.i); msg = {t:`Niet juist: „${it.t}” hoort niet bij ${set.kolommen[k]}. Probeer opnieuw.`, cls:"bad"}; flash = {k, cls:"flash-bad"}; }
+    sel = null; render();
+  }
+  function finish(){
+    const n = set.items.length, pct = Math.round((n - fout.size) / n * 100);
+    saveBest(set.id, pct); endRun(pct);
+    const wrong = set.items.filter(it => fout.has(it.i));
+    const extra = wrong.length ? `<div class="review"><p><b style="color:inherit">Hier vergiste je je eerst:</b></p>${wrong.map(it => `<div>${esc(it.t)} ➜ <b>${esc(set.kolommen[it.k])}</b></div>`).join("")}</div>` : "";
+    resultaat(set.titel, pct, extra, () => { reset(); render(); bind(); }, back);
+  }
+  function bind(){
+    act = {
+      back,
+      pick: d => { const i = +d.i; sel = sel === i ? null : i; msg = ""; render(); },
+      drop: d => drop(+d.k),
+      dragstart: d => { if (d.i !== undefined) sel = +d.i; }
+    };
+  }
+  reset(); render(); bind(); window.scrollTo(0, 0);
+}
+
+/* ---------------- VOLGORDE ---------------- */
+function volgorde(set, back){
+  let pool, ans, checked, toon;
+  function reset(){
+    const idx = set.items.map((_, i) => i);
+    do { pool = shuffle(idx); } while (pool.every((v, i) => v === i) && idx.length > 1);
+    ans = []; checked = false; toon = false;
+    begin("Volgorde", set.titel, set.les);
+  }
+  function render(){
+    const seq = ans.map((v, pos) => {
+      const st = checked ? (v === pos ? "right" : "wrong") : "";
+      const yr = checked && set.jaren && set.jaren[v] ? `<span class="yr">${esc(set.jaren[v])}</span>` : "";
+      return `<button class="card-chip ${st}" data-act="unpick" data-pos="${pos}">${esc(set.items[v])}${yr}</button>`;
+    }).join("") || `<span class="empty">Tik hieronder op wat eerst komt…</span>`;
+    const poolHtml = pool.map(v => `<button class="card-chip" data-act="pick" data-v="${v}">${esc(set.items[v])}</button>`).join("");
+    let bottom = "";
+    if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${pool.length ? "disabled" : ""}>Controleer</button>${ans.length ? `<button class="btn" data-act="clear">Leegmaken</button>` : ""}</div>`;
+    else {
+      const goed = ans.filter((v, p) => v === p).length;
+      bottom = `<div class="msg ${goed === ans.length ? "good" : "bad"}">${goed} van de ${ans.length} op de juiste plaats.</div>
+        ${toon ? `<div class="review">${set.items.map((t, i) => `<div style="border-left-color:var(--good)">${i + 1}. ${esc(t)}${set.jaren && set.jaren[i] ? ` <b>(${esc(set.jaren[i])})</b>` : ""}</div>`).join("")}</div>` : ""}
+        <div class="row">${goed < ans.length && !toon ? `<button class="btn" data-act="toon">Toon juiste volgorde</button>` : ""}<button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
+    }
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}</div><div class="seq">${seq}</div>${pool.length ? `<div class="pool">${poolHtml}</div>` : ""}${bottom}`));
+  }
+  reset(); render(); window.scrollTo(0, 0);
+  act = {
+    back,
+    pick: d => { if (checked) return; const v = +d.v; pool = pool.filter(x => x !== v); ans.push(v); render(); },
+    unpick: d => { if (checked) return; const v = ans.splice(+d.pos, 1)[0]; pool.push(v); render(); },
+    clear: () => { pool = pool.concat(ans); ans = []; render(); },
+    check: () => {
+      checked = true;
+      ans.forEach((v, p) => rec("v|" + set.id + "|" + v, `Volgorde „${set.titel}”: ${set.items[v]}`, "plaats " + (v + 1), v === p));
+      const pct = Math.round(ans.filter((v, p) => v === p).length / ans.length * 100);
+      saveBest(set.id, pct); endRun(pct); render();
+    },
+    toon: () => { toon = true; render(); },
+    retry: () => { reset(); render(); }
+  };
+}
+
+/* ---------------- VERBINDEN ---------------- */
+function verbind(set, back){
+  let L, R, selL, selR, done, fout, bad;
+  function reset(){ const idx = set.paren.map((_, i) => i); L = shuffle(idx); R = shuffle(idx); selL = selR = null; done = new Set(); fout = 0; bad = null; begin("Verbinden", set.titel, set.les); }
+  function render(){
+    if (done.size === set.paren.length) return finish();
+    const side = (arr, s, sel, act) => arr.map(i => {
+      const isDone = done.has(i);
+      const cls = isDone ? "done" : (sel === i ? "sel" : "") + (bad && bad[s] === i ? " flash-bad" : "");
+      return `<button class="card-chip ${cls}" data-act="${act}" data-i="${i}" ${isDone ? "disabled" : ""}>${esc(set.paren[i][s])}</button>`;
+    }).join("");
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}<br><small>Tik links en dan rechts (of omgekeerd).</small></div>
+      <div class="counter"><span>${done.size}/${set.paren.length} verbonden</span><span>${fout ? `✗ ${fout} fout` : ""}</span></div>
+      <div class="match"><div class="side">${side(L, 0, selL, "l")}</div><div class="side">${side(R, 1, selR, "r")}</div></div>`));
+    bad = null;
+  }
+  function attempt(){
+    if (selL === null || selR === null) return render();
+    rec("c|" + set.id + "|" + selL, set.paren[selL][0], set.paren[selL][1], selL === selR);
+    if (selL === selR) done.add(selL); else { fout++; bad = [selL, selR]; }
+    selL = selR = null; render();
+  }
+  function finish(){
+    const n = set.paren.length, pct = Math.max(0, Math.round((n - fout) / n * 100));
+    saveBest(set.id, pct); endRun(pct);
+    const extra = `<div class="review">${set.paren.map(p => `<div style="border-left-color:var(--good)">${esc(p[0])} ➜ <b>${esc(p[1])}</b></div>`).join("")}</div>`;
+    resultaat(set.titel, pct, (fout ? `<p>${fout} keer fout verbonden.</p>` : "") + extra, () => { reset(); bindV(); render(); }, back);
+  }
+  function bindV(){
+    act = {
+      back,
+      l: d => { selL = selL === +d.i ? null : +d.i; attempt(); },
+      r: d => { selR = selR === +d.i ? null : +d.i; attempt(); }
+    };
+  }
+  reset(); bindV(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- MEERKEUZE ---------------- */
+function prepQ(q){
+  if (q.o[0] === "Waar") return {...q, opts: q.o, ans: q.a};
+  const idx = shuffle(q.o.map((_, i) => i));
+  return {...q, opts: idx.map(i => q.o[i]), ans: idx.indexOf(q.a)};
+}
+function meerkeuze(){
+  const id = "mc|" + H.id + "|" + les;
+  let qs, n, goed, chosen, wrong;
+  function reset(){ qs = shuffle(H.mc.filter(inItem)).slice(0, 15).map(prepQ); n = 0; goed = 0; chosen = null; wrong = []; begin("Meerkeuze", lesNaam(les) || "Alles", les); }
+  function render(){
+    if (n >= qs.length) {
+      const pct = Math.round(goed / qs.length * 100); saveBest(id, pct); endRun(pct);
+      const extra = wrong.length ? `<div class="review">${wrong.map(q => `<div>${esc(q.v)}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("")}</div>` : "";
+      return resultaat("Meerkeuze", pct, `<p>${goed} van de ${qs.length} juist.</p>` + extra, () => { reset(); bindM(); render(); }, home);
+    }
+    const q = qs[n];
+    const btns = q.opts.map((o, i) => {
+      let cls = "";
+      if (chosen !== null) { if (i === q.ans) cls = "right"; else if (i === chosen) cls = "wrong"; }
+      return `<button class="${cls}" data-act="kies" data-i="${i}" ${chosen !== null ? "disabled" : ""}>${esc(o)}</button>`;
+    }).join("");
+    view(shell("Meerkeuze", lesNaam(les) || "Alles", `<div class="counter"><span>Vraag ${n + 1} van ${qs.length}</span><span>✓ ${goed}</span></div>
+      <div class="bar-prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${btns}</div>
+      ${chosen !== null ? `<div class="uitleg">${chosen === q.ans ? "✓ Juist! " : "✗ Niet juist. "}${esc(q.u)}</div><div class="row"><button class="btn primary" data-act="next">Volgende →</button></div>` : ""}</div>`));
+  }
+  function bindM(){
+    act = {
+      back: home,
+      kies: d => { if (chosen !== null) return; chosen = +d.i; const q = qs[n]; rec("q|" + q.v, q.v, q.opts[q.ans], chosen === q.ans); if (chosen === q.ans) goed++; else wrong.push(q); render(); },
+      next: () => { n++; chosen = null; render(); window.scrollTo(0, 0); },
+      key: e => { if (chosen !== null && e.key === "Enter") { n++; chosen = null; render(); } }
+    };
+  }
+  reset(); bindM(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- GATENTEKST ---------------- */
+function gaten(set, back){
+  const parts = set.tekst.split(/\{([^}]+)\}/);
+  const answers = parts.filter((_, i) => i % 2 === 1);
+  let bank, fill, selGap, checked;
+  function reset(){ bank = shuffle(answers.concat(set.extra || [])).map(w => ({w, used:false})); fill = answers.map(() => null); selGap = null; checked = false; begin("Gatentekst", set.titel, set.les); }
+  function render(){
+    let g = 0;
+    const text = parts.map((p, i) => {
+      if (i % 2 === 0) return esc(p);
+      const gi = g++, b = fill[gi];
+      let cls = selGap === gi ? "sel" : "";
+      if (checked) cls = b !== null && bank[b].w.toLowerCase() === answers[gi].toLowerCase() ? "right" : "wrong";
+      return `<button class="gap ${cls}" data-act="gap" data-g="${gi}">${b !== null ? esc(bank[b].w) : "&nbsp;"}</button>`;
+    }).join("");
+    const bankHtml = bank.map((b, i) => `<button class="card-chip ${b.used ? "used" : ""}" data-act="word" data-b="${i}" ${b.used || checked ? "disabled" : ""}>${esc(b.w)}</button>`).join("");
+    const full = fill.every(x => x !== null);
+    let bottom;
+    if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${full ? "" : "disabled"}>Controleer</button></div>`;
+    else {
+      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      bottom = `<div class="msg ${goed === answers.length ? "good" : "bad"}">${goed} van de ${answers.length} juist.</div>
+        ${goed < answers.length ? `<div class="review">${answers.map((a, gi) => bank[fill[gi]].w.toLowerCase() === a.toLowerCase() ? "" : `<div>Gat ${gi + 1}: niet „${esc(bank[fill[gi]].w)}” maar <b>${esc(a)}</b></div>`).join("")}</div>` : ""}
+        <div class="row"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
+    }
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">Tik op een woord om het in het volgende lege vakje te zetten. Tik op een ingevuld vakje om het woord terug te leggen. Let op: er zijn ${(set.extra || []).length} woorden te veel.</div>
+      <div class="gtext">${text}</div>${checked ? "" : `<div class="bank">${bankHtml}</div>`}${bottom}`));
+  }
+  reset(); render(); window.scrollTo(0, 0);
+  act = {
+    back,
+    word: d => {
+      const b = +d.b; if (bank[b].used) return;
+      let gi = selGap !== null && fill[selGap] === null ? selGap : fill.indexOf(null);
+      if (gi < 0) return;
+      fill[gi] = b; bank[b].used = true; selGap = null; render();
+    },
+    gap: d => {
+      if (checked) return; const gi = +d.g;
+      if (fill[gi] !== null) { bank[fill[gi]].used = false; fill[gi] = null; selGap = gi; }
+      else selGap = selGap === gi ? null : gi;
+      render();
+    },
+    check: () => {
+      checked = true;
+      fill.forEach((b, gi) => rec("g|" + set.id + "|" + gi, `Gatentekst „${set.titel}”, gat ${gi + 1}`, answers[gi], bank[b].w.toLowerCase() === answers[gi].toLowerCase()));
+      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      const pct = Math.round(goed / answers.length * 100);
+      saveBest(set.id, pct); endRun(pct); render();
+    },
+    retry: () => { reset(); render(); }
+  };
+}
+
+/* ---------------- MINI-TOETS ---------------- */
+function genQ(card){
+  const pool = shuffle(H.kaarten.filter(c => c.t === card.t && c !== card && c.a !== card.a && c.v !== card.v)).slice(0, 3);
+  let v, juist, fout;
+  if (card.t === "datum") { v = `Wat gebeurde er in ${card.v}?`; juist = card.a; fout = pool.map(c => c.a); }
+  else if (card.t === "persoon") { v = `Wie was dit? „${card.a}”`; juist = card.v; fout = pool.map(c => c.v); }
+  else if (Math.random() < .5) { v = `Wat betekent „${card.v}”?`; juist = card.a; fout = pool.map(c => c.a); }
+  else { v = `Welk begrip past bij: „${card.a}”?`; juist = card.v; fout = pool.map(c => c.v); }
+  return prepQ({v, o:[juist, ...fout], a:0, u:""});
+}
+function toets(){
+  const id = "toets|" + H.id + "|" + les;
+  let qs, n, antwoorden;
+  function reset(){
+    const mc = shuffle(H.mc.filter(inItem)).slice(0, 4).map(prepQ);
+    const kaart = shuffle(H.kaarten.filter(inItem)).slice(0, 10 - mc.length).map(genQ);
+    qs = shuffle(mc.concat(kaart)); n = 0; antwoorden = [];
+    begin("Mini-toets", lesNaam(les) || "Alles", les);
+  }
+  function render(){
+    if (n >= qs.length) {
+      const goed = qs.filter((q, i) => antwoorden[i] === q.ans).length, pct = Math.round(goed / qs.length * 100);
+      saveBest(id, pct); endRun(pct);
+      const wrong = qs.map((q, i) => antwoorden[i] === q.ans ? "" : `<div>${esc(q.v)}<br>Jij: ${esc(q.opts[antwoorden[i]])}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("");
+      return resultaat("Mini-toets", pct, `<p>${goed} van de ${qs.length} juist.</p>${wrong ? `<div class="review">${wrong}</div>` : ""}`, () => { reset(); bindT(); render(); }, home);
+    }
+    const q = qs[n];
+    view(shell("Mini-toets", (lesNaam(les) || "Alles") + " · de antwoorden zie je op het einde", `<div class="counter"><span>Vraag ${n + 1} van ${qs.length}</span></div>
+      <div class="bar-prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${q.opts.map((o, i) => `<button data-act="kies" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`));
+  }
+  function bindT(){
+    act = { back: home, kies: d => { const q = qs[n]; antwoorden[n] = +d.i; rec("q|" + q.v, q.v, q.opts[q.ans], +d.i === q.ans); n++; render(); window.scrollTo(0, 0); } };
+  }
+  reset(); bindT(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- START (met optionele link #type/id) ---------------- */
+(function start(){
+  const [type, id] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const starters = {sorteer, volgorde, verbind, gaten};
+  if (starters[type]) { for (const HC of HOOFDSTUKKEN) { const s = HC[type].find(x => x.id === id); if (s) { H = HC; return starters[type](s, () => setList(type)); } } return setList(type); }
+  if (type === "kaarten") return kaarten();
+  if (type === "mc") return meerkeuze();
+  if (type === "toets") return toets();
+  home();
+})();
+</script>
+</body>
+</html>
